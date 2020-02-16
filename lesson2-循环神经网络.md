@@ -65,7 +65,7 @@ def lstm(inputs, state, params):
 ```   
 lstm_layer = nn.LSTM(input_size=vocab_size, hidden_size=num_hiddens)
 ```
-# 深度循环神经网络
+## 深度循环神经网络
 相比较循环神经网络，深度神经网络可以提取到更高层、更抽象的信息，达到更好的效果。
 实现深层循环神经网络需要修改 nn.LSTM 函数中的参数：num_layers。代码如下：     
 `
@@ -74,7 +74,7 @@ gru_layer = nn.LSTM(input_size=vocab_size, hidden_size=num_hiddens,num_layers=2)
 经过试验验证，num_layers = 2 的结果要比num_layers = 6的效果要好。   
 说明深度循环神经网络并非越深越好。原因有二：(1) 对数据集要求更高。 (2) 提取到的内容更抽象，更复杂。
 
-# 双向神经循环网络
+## 双向神经循环网络
 在NLP中较常用。前向的隐藏层和后向的隐藏层用concat方式进行连接。可以考虑到当前步数前后时间步对它的影响。
 简洁实现代码如下：       
 `
